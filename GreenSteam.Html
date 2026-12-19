@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зелёный Стим — игры</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b1a1e 0%, #1a3a2e 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatGlow 14s infinite alternate ease-in-out;
+    }
+    .glow-1 { width: 400px; height: 400px; background: #4ade80; top: -100px; left: -100px; }
+    .glow-2 { width: 600px; height: 600px; background: #22c55e; bottom: -200px; right: -200px; animation-duration: 18s; animation-delay: -3s; }
+    .glow-3 { width: 300px; height: 300px; background: #86efac; top: 40%; left: 70%; animation-duration: 12s; animation-delay: -7s; }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      background: rgba(20, 40, 35, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(74, 222, 128, 0.1) inset;
+      padding: 2.5rem 2rem;
+      z-index: 10;
+      transition: all 0.4s ease;
+      animation: containerPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin: 1rem 0;
+    }
+
+    @keyframes containerPop {
+      0% { opacity: 0; transform: scale(0.9) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4ade80;
+      box-shadow: 0 0 30px rgba(74, 222, 128, 0.7), 0 10px 25px rgba(0, 0, 0, 0.6);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      animation: avatarPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+      flex-shrink: 0;
+    }
+    .header-avatar:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 0 50px rgba(74, 222, 128, 1), 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+    @keyframes avatarPop {
+      0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .header-text { text-align: center; }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #bbf7d0, #4ade80, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 0 30px rgba(74, 222, 128, 0.5);
+      display: inline-block;
+      padding: 0 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    .header h1:hover { transform: scale(1.02); text-shadow: 0 0 45px rgba(74, 222, 128, 0.9); }
+
+    .subhead {
+      color: #a7f3d0;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin-top: 8px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      border-top: 1px dashed rgba(74, 222, 128, 0.4);
+      padding-top: 0.8rem;
+      display: inline-block;
+    }
+
+    .brand-name {
+      display: inline-block;
+      margin-left: 0.5rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #fde047, #f59e0b, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 18px rgba(253, 224, 71, 0.6);
+      animation: brandPulse 2.5s infinite alternate ease-in-out;
+    }
+    @keyframes brandPulse {
+      0% { filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.4)); }
+      100% { filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.9)); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      max-width: 360px;
+      background: rgba(10, 25, 20, 0.8);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 50px;
+      padding: 0.75rem 1.3rem;
+      color: #e2f5e9;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) inset;
+    }
+    .search-input:focus {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4) inset;
+    }
+    .search-input::placeholder { color: #86efac; opacity: 0.6; }
+
+    .filter-btn {
+      background: rgba(20, 40, 35, 0.8);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #bbf7d0;
+      padding: 0.65rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      background: rgba(45, 90, 71, 0.9);
+      border-color: #4ade80;
+      color: #fff;
+    }
+    .filter-btn.active {
+      background: #2d5a47;
+      border-color: #bbf7d0;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.5);
+    }
+
+    .counter {
+      color: #86efac;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1.2rem;
+      padding: 0.3rem 0.2rem;
+    }
+
+    .game-card {
+      background: rgba(30, 50, 45, 0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.3rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(74, 222, 128, 0.1) inset;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      cursor: pointer;
+      user-select: none;
+      animation: cardAppear 0.4s ease backwards;
+      position: relative;
+    }
+
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: translateY(15px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .game-card:hover {
+      transform: scale(1.04) translateY(-5px);
+      border-color: #4ade80;
+      box-shadow: 0 18px 28px -8px #0f2a1f, 0 0 0 2px rgba(74, 222, 128, 0.5) inset;
+      background: rgba(40, 70, 60, 0.9);
+    }
+    .game-card:active { transform: scale(0.97) translateY(0); }
+
+    .game-icon {
+      font-size: 2.3rem;
+      filter: drop-shadow(0 0 10px #4ade80);
+      transition: transform 0.2s;
+    }
+    .game-card:hover .game-icon { transform: scale(1.2) rotate(5deg); }
+
+    .game-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2f5e9;
+      text-align: center;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+      min-height: 2.4em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+
+    .platform-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+    .platform-steam {
+      color: #86efac;
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+    }
+    .platform-ms {
+      color: #93c5fd;
+      border-color: #60a5fa;
+      background: rgba(96, 165, 250, 0.12);
+    }
+
+    .game-btn {
+      background: linear-gradient(145deg, #1e3a30, #0f2a1f);
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 5px 0 #0a1f17, 0 7px 14px rgba(0, 0, 0, 0.5);
+      transition: all 0.12s ease;
+      cursor: pointer;
+      margin-top: 0.3rem;
+      width: 100%;
+      max-width: 150px;
+      text-align: center;
+    }
+    .game-btn:hover {
+      background: #2d5a47;
+      box-shadow: 0 5px 0 #0a1f17, 0 0 18px #4ade80;
+      color: white;
+      border-color: #86efac;
+    }
+    .game-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #0a1f17, 0 5px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #86efac;
+      font-size: 1.1rem;
+      padding: 2rem;
+      opacity: 0.8;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(5, 15, 12, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+      padding: 1.5rem;
+    }
+    .loading-overlay.active { opacity: 1; visibility: visible; }
+
+    .loading-box {
+      background: rgba(18, 38, 32, 0.95);
+      border-radius: 64px;
+      padding: 3rem 3.5rem;
+      border: 2px solid #4ade80;
+      box-shadow: 0 0 60px #22c55e, 0 30px 40px -15px black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      transform: scale(0.7);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+      opacity: 0;
+      max-width: 500px;
+      width: 100%;
+    }
+    .loading-overlay.active .loading-box { transform: scale(1); opacity: 1; }
+
+    .spinner {
+      width: 110px;
+      height: 110px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spinner-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(#4ade80 0deg, #4ade80 0deg, #1e3a2e 0deg);
+      mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+      animation: spin 1.2s linear infinite;
+      box-shadow: 0 0 30px #4ade80;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .spinner-core {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #bbf7d0, #22c55e);
+      border-radius: 50%;
+      box-shadow: 0 0 40px #4ade80;
+      animation: pulseElastic 0.9s infinite alternate ease-in-out;
+    }
+    @keyframes pulseElastic {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .loading-text {
+      color: #bbf7d0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px #4ade80;
+      animation: textPulse 1.2s infinite alternate;
+    }
+    @keyframes textPulse {
+      0% { opacity: 0.8; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .loading-sub {
+      color: #86efac;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: -1rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #1a3a2e;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px black;
+      margin-top: 0.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4ade80, #bbf7d0);
+      border-radius: 20px;
+      box-shadow: 0 0 20px #4ade80;
+      transition: width 0.1s linear;
+    }
+
+    .steam-modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+      padding: 1.5rem;
+    }
+    .steam-modal.active { opacity: 1; visibility: visible; }
+
+    .steam-card {
+      background: linear-gradient(145deg, #1f3a30, #10261e);
+      border-radius: 60px;
+      padding: 2.6rem 3rem;
+      border: 3px solid #4ade80;
+      box-shadow: 0 0 70px #22c55e, 0 30px 50px -10px black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      transform: scale(0.7) rotate(-2deg);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+      opacity: 0;
+      text-align: center;
+      max-width: 620px;
+      width: 100%;
+    }
+    .steam-modal.active .steam-card { transform: scale(1) rotate(0deg); opacity: 1; }
+
+    .steam-logo {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 20px #4ade80);
+      animation: logoBounce 1.5s infinite alternate;
+    }
+    @keyframes logoBounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .steam-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #bbf7d0;
+      text-shadow: 0 0 30px #4ade80, 0 0 10px #22c55e;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .steam-game-name {
+      font-size: 1.25rem;
+      color: #86efac;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: -0.2rem;
+      text-shadow: 0 0 12px #22c55e;
+    }
+
+    .account-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px dashed #4ade80;
+      border-radius: 28px;
+      padding: 1.2rem 1.6rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 25px rgba(74, 222, 128, 0.25) inset;
+      animation: accountPop 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    @keyframes accountPop {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0.9rem;
+      background: rgba(20, 40, 35, 0.7);
+      border-radius: 18px;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      transition: all 0.2s ease;
+    }
+    .account-row:hover {
+      background: rgba(40, 70, 60, 0.9);
+      border-color: #4ade80;
+      transform: scale(1.02);
+    }
+
+    .account-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #86efac;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .account-value {
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e2f5e9;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.3rem 0.8rem;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+      text-align: right;
+      flex: 1;
+    }
+
+    .account-platform {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-top: -0.2rem;
+    }
+    .platform-ms-badge {
+      color: #93c5fd;
+      border: 1px solid #60a5fa;
+      background: rgba(96, 165, 250, 0.15);
+    }
+    .platform-steam-badge {
+      color: #86efac;
+      border: 1px solid #4ade80;
+      background: rgba(74, 222, 128, 0.15);
+    }
+
+    .steam-close-btn {
+      background: linear-gradient(145deg, #0f2a1f, #1e3a30);
+      border: 2px solid #4ade80;
+      color: #bbf7d0;
+      padding: 0.85rem 2.3rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #0a1f17, 0 10px 25px black;
+      transition: all 0.15s;
+      margin-top: 0.3rem;
+    }
+    .steam-close-btn:hover {
+      background: #2d5a47;
+      box-shadow: 0 8px 0 #0a1f17, 0 0 30px #4ade80;
+      color: white;
+      border-color: #bbf7d0;
+    }
+    .steam-close-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #0a1f17, 0 8px 15px black;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1.5rem 1rem; }
+      .header { gap: 1rem; }
+      .header-avatar { width: 70px; height: 70px; }
+      .header h1 { font-size: 2rem; }
+      .loading-box { padding: 2rem 1.5rem; }
+      .loading-text { font-size: 1.2rem; }
+      .steam-card { padding: 2rem 1.2rem; }
+      .steam-title { font-size: 1.7rem; }
+      .steam-logo { font-size: 2.8rem; }
+      .spinner { width: 80px; height: 80px; }
+      .spinner-core { width: 35px; height: 35px; }
+      .account-box { padding: 1rem 0.9rem; }
+      .account-row { flex-direction: column; gap: 0.3rem; align-items: stretch; }
+      .account-value { text-align: center; font-size: 0.95rem; }
+      .games-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.9rem; }
+      .game-title { font-size: 0.85rem; }
+    }
+
+    @media (max-width: 400px) {
+      .games-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    body.modal-open { overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <main class="container">
+    <div class="header">
+      <img
+        class="header-avatar"
+        src="https://i.pinimg.com/736x/f7/a8/66/f7a86668cd43db86c2c8026ec2d4d61e.jpg"
+        alt="ArmondeShop"
+      >
+      <div class="header-text">
+        <h1>🌿 ЗЕЛЁНЫЙ СТИМ</h1>
+        <div class="subhead">игровая коллекция <span class="brand-name">ArmondeShop</span></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Поиск игры...">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="steam">Steam</button>
+      <button class="filter-btn" data-filter="microsoft">Microsoft</button>
+      <span class="counter" id="counter">0 игр</span>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-core"></div>
+      </div>
+      <div class="loading-text" id="loadingGameName">Загрузка...</div>
+      <div class="loading-sub">STEAM</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steam-modal" id="steamModal">
+    <div class="steam-card">
+      <div class="steam-logo" id="steamLogo">🎮</div>
+      <div class="steam-title" id="steamTitle">STEAM</div>
+      <div class="steam-game-name" id="steamGameName">—</div>
+
+      <div class="account-box">
+        <div class="account-row">
+          <span class="account-label">Логин</span>
+          <span class="account-value" id="accountLogin">—</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Пароль</span>
+          <span class="account-value" id="accountPassword">—</span>
+        </div>
+      </div>
+
+      <div class="account-platform" id="accountPlatform">STEAM</div>
+
+      <button class="steam-close-btn" id="closeSteamBtn">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      /* ============================================================
+         БАЗА АККАУНТОВ
+         platform: "steam" | "microsoft" | "ubisoft"
+         ============================================================ */
+      const ACCOUNTS = [
+        // ---- Первые 6 ----
+        { game: "Dreadmoor", login: "dreadmoor003", password: "G3y?j3~2lneq)", platform: "steam" },
+        { game: "Clair Obscur: Expedition 33", login: "73NFPM37", password: "eYRvY1_s7y", platform: "steam" },
+        { game: "Miside", login: "dlamarik", password: "BB9CXE2BEZ6E", platform: "steam" },
+        { game: "Atomic Heart", login: "hatbe07579", password: "923341451", platform: "steam" },
+        { game: "I'm not a Human", login: "vikapizdasusamivna1", password: "Bogdan(11)", platform: "steam" },
+        { game: "Spider-Man 2", login: "tariel09", password: "XKZ0PQiy0eeU", platform: "steam" },
+
+        // ---- Из второго файла ----
+        { game: "Microsoft Flight Simulator (2020)", login: "21flying", password: "Z2AKDCM3M6GZ", platform: "steam" },
+        { game: "X-Plane 11", login: "21flying", password: "Z2AKDCM3M6GZ", platform: "steam" },
+        { game: "X-Plane 12", login: "21flying", password: "Z2AKDCM3M6GZ", platform: "steam" },
+        { game: "Spider-Man 2", login: "kajtel1", password: "oo0etYgxi15a3z", platform: "steam" },
+        { game: "Half Sword", login: "arenda9005", password: "Ytrnj263", platform: "steam" },
+        { game: "Red Dead Redemption 2", login: "ipyoo01103", password: "TovarStoreRDR2", platform: "steam" },
+        { game: "Grand Theft Auto V (GTA 5)", login: "yg2pk9sz5pm4", password: "Aa123222bb", platform: "steam" },
+        { game: "Call of Duty®: Infinite Warfare", login: "mshari29a", password: "mshari12346", platform: "steam" },
+        { game: "Microsoft Flight Simulator 2024", login: "pilot_wolf_lpd@pechkinbox.com", password: "UV6WCY@da@1dcz", platform: "microsoft" },
+        { game: "Call of Duty®: Ghosts", login: "rak072002", password: "Pebo977lew", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare 2", login: "tonyfrik", password: "harmonyleskon", platform: "steam" },
+        { game: "Call of Duty® 4: Modern Warfare® (2007)", login: "pain_jaren", password: "ZZZZZrr139", platform: "steam" },
+        { game: "Call of Duty Black Ops 2", login: "noe20003", password: "ZZZZZrr139", platform: "steam" },
+        { game: "Call of Duty®: Black Ops Cold War", login: "2swe65vi0", password: "8AD4BMK5AC57", platform: "steam" },
+        { game: "Call of Duty®: Modern Warfare® (2019)", login: "penguinwithdepthd", password: "ZZZZZrr1341", platform: "steam" },
+        { game: "Call of Duty: Black Ops 3", login: "almf17115", password: "OLiI#V1E#2RN3!EF4!FE!X", platform: "steam" },
+        { game: "Call of Duty 2", login: "zipch", password: "Lm_xRxui8k", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare Remastered", login: "fantom0726", password: "harmonyleskon", platform: "steam" },
+        { game: "Half Sword Demo", login: "rastyachap", password: "Ezskydream1", platform: "steam" },
+        { game: "Call of Duty", login: "ocfxe79015", password: "wvzz95527C", platform: "steam" },
+        { game: "Call of Duty Modern Warfare", login: "exorsistbr", password: "afq@exuvima", platform: "steam" },
+        { game: "The Walking Dead: The Telltale Definitive Series", login: "lyjud74914", password: "B5Y76AGTXZC7", platform: "steam" },
+        { game: "Wallpaper Engine", login: "om2oa9bh4ok7", password: "zXC5skWyey", platform: "steam" },
+        { game: "Among Us", login: "teeq32", password: "B5d0fszR23", platform: "steam" },
+        { game: "Assetto Corsa", login: "eminsevinc13", password: "80ZdkAppBr", platform: "steam" },
+        { game: "Geometry Dash", login: "loveeeee87", password: "09aY9QZnh0", platform: "steam" },
+        { game: "Spider man 2", login: "Hamorilal", password: "Gk6q63F1", platform: "steam" },
+        { game: "DOOM 1-2", login: "tunenex", password: "YZKY83T9E4XM", platform: "steam" },
+        { game: "Ready or Not", login: "uora5", password: "AxwHxoZJ", platform: "steam" },
+        { game: "Atomic Heart", login: "android_gamer228", password: "ZZZZZrr1341", platform: "steam" },
+        { game: "Miside", login: "djaja131415", password: "Android429", platform: "steam" },
+        { game: "Hogwarts Legacy", login: "Kazany01", password: "1234567890qwerT!!!!2", platform: "steam" },
+        { game: "Metro 2033 (2010)", login: "fomenkom2", password: "13579zef", platform: "steam" },
+        { game: "Metro Exodus (2019)", login: "jeanhugor", password: "boduyashops7", platform: "steam" },
+        { game: "RDR2", login: "cwy199611", password: "Bejdw89611", platform: "steam" },
+
+        // ---- Из третьего файла ----
+        { game: "Raft", login: "firefox12396", password: "Ur", platform: "steam" },
+        { game: "BeamNG", login: "ojiuc43222", password: "memesan5253A", platform: "steam" },
+        { game: "Dying Light 2", login: "fycucotaw", password: "siski337843556nchDDIock645b087", platform: "steam" },
+        { game: "TearDown", login: "Zalyuner", password: "Jhvghdha4", platform: "steam" },
+        { game: "Mortal Kombat 11", login: "leo3d3", password: "tricolor231002", platform: "steam" },
+        { game: "Mortal Kombat 10", login: "vu8nz7so0zn6", password: "EKT825K2X5T8", platform: "steam" },
+        { game: "The Witcher 3", login: "zp0uu0cc2ip8", password: "F693B23CBFKM", platform: "steam" },
+        { game: "Forza Horizon 5", login: "96850813", password: "Derkytt090934", platform: "steam" },
+        { game: "Black Myth Wukong", login: "alinechetelat", password: "N9P9426AGRM8", platform: "steam" },
+        { game: "Sons Of The Forest", login: "bajor538", password: "boduyashops5", platform: "steam" },
+        { game: "Days Gone", login: "DjRolle2008", password: "Deangelo", platform: "steam" },
+        { game: "Wallpaper Engine", login: "leche_de_s0ya", password: "=H-r9cCXoh4Q", platform: "steam" },
+        { game: "Subnautica", login: "maddox2009dude", password: "retii228+-", platform: "steam" },
+        { game: "Ghost of Tsushima", login: "Pozit1vchic", password: "123w123w123w1", platform: "steam" },
+        { game: "FNAF Security Breach", login: "spacemorine2", password: "jN8zPSm5Yy8BWCF", platform: "steam" },
+        { game: "God of War (2018)", login: "woblerone1", password: "—", platform: "steam" },
+        { game: "Detroit", login: "mateoestebanmartinez", password: "Telecom2022.", platform: "steam" },
+        { game: "Phasmophobia", login: "gnom_gaming12", password: "M54S9BG665XX", platform: "steam" },
+        { game: "Killing Floor 1", login: "miltongameplays_hd", password: "9XYFFMDXX6TE", platform: "steam" },
+        { game: "Killing Floor 2", login: "dikaya2mbo4ka", password: "ZA94G77F8DX7", platform: "steam" },
+        { game: "Call of Duty: Ghosts", login: "cluewewg", password: "zK8-tzC-TUD-jgw", platform: "steam" },
+        { game: "Wolfenstein II: The New Colossus", login: "iercisc", password: "oytyxwb9TYik", platform: "steam" },
+        { game: "Wolfenstein: The New Order", login: "iercisc", password: "oytyxwb9TYik", platform: "steam" },
+        { game: "Wolfenstein: The Old Blood", login: "iercisc", password: "oytyxwb9TYik", platform: "steam" },
+        { game: "Wolfenstein: Youngblood", login: "iercisc", password: "oytyxwb9TYik", platform: "steam" },
+        { game: "Call of Duty: Advanced Warfare", login: "ragomaskopase386", password: "6AGAKF9Y4977", platform: "steam" },
+        { game: "Call of Duty: WWII", login: "dj_sonik3", password: "GCY9E4Y3TFBF", platform: "steam" },
+        { game: "Call of Duty: World at War", login: "rychard31", password: "773ZA7B7XF5G", platform: "steam" },
+        { game: "Call of Duty: Black Ops 2", login: "matixkwidzyn1", password: "83A3B729D63T", platform: "steam" },
+        { game: "The Elder Scrolls IV: Oblivion", login: "thescotsman61", password: "GEBA6DZB8SBC", platform: "steam" },
+        { game: "The Elder Scrolls III: Morrowind", login: "micrem3", password: "3\"4Fl8H!79", platform: "steam" },
+        { game: "Call of Duty: Infinite Warfare", login: "jancomajoros123", password: "EXBZZ866YM59", platform: "steam" },
+        { game: "Call of Duty: Black Ops 3", login: "beleho", password: "99X5KXBX2KFG", platform: "steam" },
+        { game: "R.E.P.O", login: "gieco62306", password: "2!EDF2Uxuvodgf01_gh12", platform: "steam" },
+        { game: "Project Zomboid", login: "matmisxx", password: "DK4XX2A8XT9E", platform: "steam" },
+        { game: "Resident Evil Village", login: "bartek2631", password: "Z4G5F47A7T5Z", platform: "steam" },
+        { game: "Don't Starve Together", login: "54766432", password: "GST4MGY6C87S", platform: "steam" },
+        { game: "Dead Rising Deluxe Remaster", login: "fu3poa5", password: "VE7Ry96k958", platform: "steam" },
+        { game: "Final Fantasy XVI", login: "mzbketygS5069", password: "mzbketygS5069", platform: "steam" },
+        { game: "Split Fiction", login: "attentivemasque", password: "k3e8vUPDP0uM", platform: "steam" },
+        { game: "Arma Reforger", login: "laeyt27147", password: "syef61385E", platform: "steam" },
+        { game: "The Amazing Spider-Man", login: "ryanel1", password: "ZET74SAB65GT", platform: "steam" },
+        { game: "Like a Dragon: Ishin!", login: "gtncw172012", password: "YvWkW848490", platform: "steam" },
+        { game: "Like a Dragon: Pirate Yakuza in Hawaii", login: "pdsbc918511", password: "FpGiE482331", platform: "steam" },
+        { game: "Yakuza 6: The Song of Life", login: "udtna400092", password: "ZyIzG306103", platform: "steam" },
+        { game: "Spider-Man 2", login: "d1pper2288", password: "lRl$LHXVP", platform: "steam" },
+        { game: "Sid Meier's Civilization VII", login: "Jl6Jz6Xg2Fs8", password: "Du3By9Yh5Ms8", platform: "steam" },
+        { game: "Avowed", login: "nvvhl14115", password: "miwb16363A", platform: "steam" },
+        { game: "ARK: Survival Evolved", login: "pedrosantiago2006", password: "5A54Z9EG5MMM", platform: "steam" },
+        { game: "Farming Simulator 19", login: "andreicalutu2004", password: "SZC94GD5E3FT", platform: "steam" },
+        { game: "Farming Simulator 22", login: "jobro1871", password: "BB63E4MSTFA9", platform: "steam" },
+        { game: "Call of Duty: Black Ops 1", login: "isaac2313", password: "GZYB5A7SAAMD", platform: "steam" },
+        { game: "Fallout 4", login: "klonix90", password: "YM44B8K9Z3TZ", platform: "steam" },
+        { game: "The Elder Scrolls V: Skyrim", login: "ktkaczyk13", password: "E5SFBBCKDZEG", platform: "steam" },
+        { game: "Undertale", login: "ayberk733", password: "XBAC2GSXMM66", platform: "steam" },
+        { game: "Batman: Arkham Knight", login: "382862487", password: "M92ATYM6KSYX", platform: "steam" },
+        { game: "Batman: Arkham Origins", login: "hermanig2", password: "68KTMXB95ETY", platform: "steam" },
+        { game: "Batman Arkham City GOTY", login: "e_ddy7", password: "5MBZXKB5MMAD", platform: "steam" },
+        { game: "Arkham City Asylum GOTY", login: "el_samurick", password: "6MS28MKM5YS8", platform: "steam" },
+        { game: "Horizon Zero Dawn™ Complete Edition", login: "chuky1100", password: "66AEBMYY96SM", platform: "steam" },
+        { game: "DARK SOULS 2", login: "wilhan1997", password: "43X5ZEKZFA63", platform: "steam" },
+        { game: "DARK SOULS 3", login: "ibezzubik", password: "SM8XM5X9XC4B", platform: "steam" },
+        { game: "DARK SOULS™: REMASTERED", login: "adammitrofanenko", password: "DSremasterED@786", platform: "steam" },
+        { game: "DARK SOULS™ II: Scholar of the First Sin", login: "glebpetrenchuk1994", password: "NlLn1iDmv12AGGvNsrqC", platform: "steam" },
+        { game: "DARK SOULS™ III", login: "Cri_stalgalaxia", password: "H4sk83lKkNtC47R", platform: "steam" },
+        { game: "Sekiro: Shadows Die Twice", login: "negri_pidor1488", password: "igmimBa6633", platform: "steam" },
+        { game: "Elden Ring", login: "ramonrose8x", password: "WGZabf!75new", platform: "steam" },
+        { game: "Elden Ring Nightreign", login: "isaiasgaming2003", password: "TFESMFYB4X4C", platform: "steam" },
+        { game: "Black Myth: Wukong", login: "WhiteMythKong", password: "N058mTBLLCZhQ66", platform: "steam" },
+        { game: "Lies of P", login: "brucesantosh4l", password: "t7doby51dd", platform: "steam" },
+        { game: "Hollow Knight: Silksong", login: "aussg65292", password: "hjrqd23160", platform: "steam" },
+        { game: "Hollow Knight", login: "abobuskru5", password: "Bolktop123", platform: "steam" },
+        { game: "Monster Hunter: World", login: "michaeldanoite", password: "PXGK2PXGK2", platform: "steam" },
+        { game: "Monster Hunter Wilds", login: "gerald228345", password: "CZYE8S92_7STT1", platform: "steam" },
+        { game: "MiSide", login: "53785244", password: "zljZoHFc4B", platform: "steam" },
+        { game: "Only Up!", login: "leanlovesjuice", password: "dTGxJhzlre1!Aa", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare III (2023)", login: "despicable_t", password: "6M7GGX53S8KK", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare 2", login: "tristanvdberg", password: "DDAC4ZCB24EC", platform: "steam" },
+        { game: "Call of Duty®: Advanced Warfare", login: "irahfred", password: "Trunks04", platform: "steam" },
+        { game: "Call of Duty: Black Ops", login: "schaak77", password: "hollender07", platform: "steam" },
+        { game: "Nioh 3", login: "nioh3228", password: "E3FFFDCA43!", platform: "steam" },
+        { game: "Sackboy: A Big Adventure", login: "eedeli1", password: "PNUzsnDH", platform: "steam" },
+        { game: "Ratchet & Clank: Rift Apart", login: "eedeli1", password: "PNUzsnDH", platform: "steam" },
+        { game: "Call of Duty®: Modern Warfare® (2019)", login: "bo6_bo6", password: "56T5X7392X6K", platform: "steam" },
+        { game: "Call of Duty 2", login: "miczlu", password: "7ZDGKT9K2694", platform: "steam" },
+        { game: "Call of Duty 1", login: "peewee1789", password: "YCYZ2AZC3GT7", platform: "steam" },
+        { game: "Call of Duty 4: Modern Warface (2007)", login: "jayceephoto017", password: "XBAKYYGGCCA4", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare 2 (2009)", login: "stephane787", password: "CB5SMF6428DC", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare 3 (2011)", login: "mathiasqvist2", password: "G85676ZM8E8B", platform: "steam" },
+        { game: "Tom Clancy's Ghost Recon Breakpoint", login: "grwgrb", password: "tgs~PqHI", platform: "ubisoft" },
+        { game: "Tom Clancy's Ghost Recon Wildlands", login: "grwgrb", password: "tgs~PqHI", platform: "ubisoft" },
+        { game: "Ghost Recon (Microsoft)", login: "gh0st_rec0n@outlook.com", password: "y3yX8cQ!", platform: "microsoft" },
+        { game: "Fallout 76", login: "sohersuhanc", password: "5YYG6TAG8B7M", platform: "steam" },
+        { game: "Call of Duty: United Offensive", login: "bootiechavis", password: "01.22.25r", platform: "steam" },
+        { game: "Ghost of Tsushima", login: "tknomsod12", password: "ZACKK59M95EG", platform: "steam" },
+        { game: "Age of Mythology: Retold", login: "sebasdeowo", password: "75X6G6SF7D4B", platform: "steam" },
+        { game: "Yakuza 0", login: "donkakaktus", password: "D73TFYZGZ4MC", platform: "steam" },
+        { game: "Yakuza Kiwami", login: "quhgl496637", password: "LnEeV698275", platform: "steam" },
+
+        // ---- Из нового файла ----
+        { game: "007 First Light", login: "ycdypkpx21534", password: "zAnJm0Q7N7eYRakAWHu", platform: "steam" },
+        { game: "60 Seconds! Reatomized+Dark Deception", login: "ghuzn91928", password: "PexhPCWAW4", platform: "steam" },
+        { game: "Age of Empires II: Definitive Edition", login: "fertaeky", password: "20316454098", platform: "steam" },
+        { game: "Geometry Dash", login: "tbkjasoon", password: "22Jsb2008", platform: "steam" },
+        { game: "ARK: Survival Ascended", login: "sensitiveowl6872", password: "d24ee93cb664b5a71!aZ", platform: "steam" },
+        { game: "ARK: Survival Ascended", login: "qd1rb0cg3is9", password: "marpanov_free17", platform: "steam" },
+        { game: "ARK: Survival Evolved", login: "backgalliform1409", password: "67841ef9e16cb0231!aZ", platform: "steam" },
+        { game: "Surgeon Simulator 1, 2", login: "onsrk052", password: "chengyu456565", platform: "steam" },
+        { game: "ARK: Survival Evolved ARK: Survival Of The Fittest", login: "backgalliform1409", password: "67841ef9e16cb0231!aZ", platform: "steam" },
+        { game: "Arma 3", login: "qoln7770", password: "4c8w249d", platform: "steam" },
+        { game: "Arma Reforger", login: "wobblerocket3282", password: "6191RdAbvGCJ4441", platform: "steam" },
+        { game: "Assetto Corsa", login: "hamedgamesfa", password: "Hamed@123", platform: "steam" },
+        { game: "Atomic Heart", login: "ostipopp", password: "cJgoEeOzAI", platform: "steam" },
+        { game: "Baldur's Gate 3", login: "pmjvtwhpeckk", password: "W5Lc6VgiKc", platform: "steam" },
+        { game: "Batman™: Arkham Knight", login: "gufiarkt1224", password: "Iulian1234567890", platform: "steam" },
+        { game: "BeamNG.drive", login: "egbdb28825", password: "qpwoei12345@", platform: "steam" },
+        { game: "BeamNG.drive", login: "ht7zq6ed8ga1", password: "Tl0Jy8Gl9Fq5", platform: "steam" },
+        { game: "Black Myth: Wukong", login: "oxfph1ww3lw", password: "TzcnkWbt7n", platform: "steam" },
+        { game: "Black Myth: Wukong", login: "vikasid1", password: "aoCpQRbRt9z", platform: "steam" },
+        { game: "Black Myth: Wukong Resident Evil 1-8 + DLC", login: "yczhw46123", password: "CookieStore1122", platform: "steam" },
+        { game: "Borderlands 2", login: "fomenkom2", password: "13579zef", platform: "steam" },
+        { game: "Borderlands 3", login: "notbocs", password: "Pisungazirovka11", platform: "steam" },
+        { game: "Buckshot Roulette", login: "bagshototmonstra", password: "INngvjieb3423@", platform: "steam" },
+        { game: "Bus Simulator 21 Next Stop The Sims™ 4 Age of Empires III: Definitive Edition", login: "YedszMwq", password: "uZyAdFTu", platform: "steam" },
+        { game: "Bus Simulator 21 Next Stop The Sims™ 4 Age of Empires III: Definitive Edition", login: "sheerheartattack420", password: "70games.net166", platform: "steam" },
+        { game: "Call of Duty: Black Ops", login: "dorstroi", password: "Ena0930ad", platform: "steam" },
+        { game: "Call of Duty: Black Ops", login: "dionildo3", password: "Dhodho23", platform: "steam" },
+        { game: "Call of Duty®: WWII", login: "xqxvu00645", password: "MEed7713@!", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare", login: "financialscorpion39551", password: "n40saxt50yiyn4g!zru3b", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare", login: "jiaoaohehe188940", password: "junyi1139908", platform: "steam" },
+        { game: "Call of Duty®: Modern Warfare® 3 (2011)", login: "karatefabi17", password: "cool1994", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare Remastered (2017) + Call of Duty 4: Modern Warfare (2007) + Dying Light 2: Reloaded Edition + ELDEN RING + Ready or Not + Hunt: Showdown 1896", login: "xardas_official", password: "FdCaIiA3", platform: "steam" },
+        { game: "Call of Duty®: Black Ops III", login: "gbmds79041", password: "jioi20277V", platform: "steam" },
+        { game: "Call of Duty®: Black Ops III", login: "arzillo723", password: "marpanov_free14", platform: "steam" },
+        { game: "Call of Duty®: Modern Warfare®", login: "srwp36592", password: "Qpalzm12_", platform: "steam" },
+        { game: "Call of Duty®: Modern Warfare®", login: "h11cuwo", password: "qi55FEDN", platform: "steam" },
+        { game: "Car For Sale Simulator", login: "preciousjellyfish2349", password: "u6wr9a9hzp4afv4.cma81", platform: "steam" },
+        { game: "Choo-Choo Charles", login: "otntkrtxko", password: "8D31KEIYVV4W", platform: "steam" },
+        { game: "Cities: Skylines 2", login: "sarahreed7v", password: "bmNCRQwe5dTY", platform: "steam" },
+        { game: "City Car Driving", login: "diffuseger87255", password: "0814ce10623ac662dbf214323c193e20", platform: "steam" },
+        { game: "Construction Simulator", login: "probunloti1982", password: "an41526kx", platform: "steam" },
+        { game: "Content Warning", login: "ilmsv93438", password: "onwc14705T", platform: "steam" },
+        { game: "Contraband Police Cities: Skylines Just Cause 3", login: "bravejay68269", password: "Moggel2003", platform: "steam" },
+        { game: "Contraband Police Cities: Skylines Just Cause 3", login: "ivzcf77256", password: "itwv63679W", platform: "steam" },
+        { game: "Control", login: "72108fd4", password: "Hjy413687", platform: "steam" },
+        { game: "Control", login: "olegcontrol111", password: "Gazmanovjj532ff4zz", platform: "steam" },
+        { game: "Crusader Kings III", login: "jqfmi268", password: "chenxi7890", platform: "steam" },
+        { game: "Crusader Kings II", login: "moldyscandaloustiger", password: "Coldgrape62", platform: "steam" },
+        { game: "Cities: Skylines II", login: "sarahreed7v", password: "bmNCRQwe5dTY", platform: "steam" },
+        { game: "Cuphead", login: "su0wn1hf", password: "UOipTT58vG5XZ1", platform: "steam" },
+        { game: "Cyberpunk 2077", login: "uw9qs6ps6sx0", password: "Yl7Tr0Uf8Ry8", platform: "steam" },
+        { game: "Cyberpunk 2077 Grand Theft Auto V Wallpaper Engine Among Us ARK: Survival Of The Fittest", login: "liuchang980812", password: "boduyashops6", platform: "steam" },
+        { game: "Grand Theft Auto V", login: "yg2pk9sz5pm4", password: "Aa123222bb", platform: "steam" },
+        { game: "DARK SOULS™ III", login: "kickeygame122tk", password: "NDSC9D8CNL", platform: "steam" },
+        { game: "DayZ", login: "endro26667", password: "ezskydream", platform: "steam" },
+        { game: "Dead Cells", login: "siwangxibao5", password: "Sw801580", platform: "steam" },
+        { game: "DEATH STRANDING 2: ON THE BEACH", login: "wgum29vkmrnjv", password: "raRN9AGCUPljKdlSL4", platform: "steam" },
+        { game: "Demon Slayer", login: "dunfentengdu1812", password: "08XiniuGM2008", platform: "steam" },
+        { game: "Detroit Become Human", login: "flqkm5npgthkvwkofoxr", password: "alz0n_store_clobex33_v1l6S", platform: "steam" },
+        { game: "Detroit: Become Human, Metaphor: ReFantazio", login: "nsfjb03944", password: "hdem02025X", platform: "steam" },
+        { game: "Devil May Cry 5 + Assetto Corsa", login: "whfwmc7d", password: "XKEEMY94KT57", platform: "steam" },
+        { game: "Dishonored + Tomb Raider + Mafia II (Classic) + Mafia II: Definitive Edition + Just Cause 2 + Mad Max + Alan Wake", login: "schaak77", password: "hollender07", platform: "steam" },
+        { game: "Dishonored + Dishonored®: Death of the Outsider™", login: "matagays38", password: "www.com.es", platform: "steam" },
+        { game: "Don't Starve Together + Friday the 13th: The Game + Pacify", login: "xwk1998", password: "senha2019", platform: "steam" },
+        { game: "DOOM Eternal", login: "99892722", password: "04216324", platform: "steam" },
+        { game: "Dying Light 2", login: "steamka_1", password: "Steamcs2_1", platform: "steam" },
+        { game: "Dying Light 2 Stay Human: Reloaded Edition", login: "xdrmw05622", password: "cwbme10188", platform: "steam" },
+        { game: "Dying Light Sea of Thieves Among Us Garry's Mod Wallpaper Engine Raft", login: "poppers_le_chat", password: "groszizideElias123321", platform: "steam" },
+        { game: "Dying Light, CS 1.6 Crysis 2 Maximum Edition, Sniper Elite 4, HITMAN 2, Half-Life, Half-Life: Opposing Force, Half-Life: Blue Shift", login: "bas_suurland@hotmail.com", password: "u4r9omZo2MW3L4J", platform: "steam" },
+        { game: "Dying Light: The Beast", login: "ncosgjfj5194", password: "Ziasupreme101$", platform: "steam" },
+        { game: "Subnautica", login: "hblyd60055", password: "Mufasa123@#", platform: "steam" },
+        { game: "Subnautica 2", login: "jonhhenrique_subnauticaggmax", password: "LojaJonhHenriqueDaGGMAX", platform: "steam" },
+        { game: "Dying Light, CS 1.6 Crysis 2 Maximum Edition, Sniper Elite 4, HITMAN 2, Half-Life, Half-Life: Opposing Force, Half-Life: Blue Shift", login: "jsbxs8235", password: "hbxsk1235", platform: "steam" },
+        { game: "ELDEN RING", login: "erwuo673", password: "n3ww321e15", platform: "steam" },
+        { game: "ELDEN RING NIGHTREIGN", login: "eldennithzara", password: "Eldennithzara91", platform: "steam" },
+        { game: "Fallout 3 - Game of the Year Edition", login: "wbtq1085648", password: "steamok321", platform: "steam" },
+        { game: "Fallout 4", login: "wbtq1089036", password: "steamok3211", platform: "steam" },
+        { game: "Farming simulator 22+ 19 + colony survival", login: "spylifegaming1", password: "PANDA&!THUNDER666!", platform: "steam" },
+        { game: "Farming Simulator 25", login: "psuryuqk80ij", password: "XCwf3myR", platform: "steam" },
+        { game: "Fate/Samurai Remnant", login: "vdbtt22505", password: "mdlh98841Z", platform: "steam" },
+        { game: "Five Nights at Freddy's: Security Breach Teardown The Forest Euro Truck Simulator 2 РУСЫ ПРОТИВ ЯЩЕРОВ", login: "splitiyq01", password: "M9T75K3SGYZF", platform: "steam" },
+        { game: "Forza Horizon 4", login: "nbyd64202", password: "nsWMhCgjn5R0bf0", platform: "steam" },
+        { game: "Forza Horizon 4", login: "shiyarff1", password: "Gejskizywhjqk!", platform: "steam" },
+        { game: "Forza Horizon 5", login: "exqgy03440", password: "2eZ9C3s9", platform: "steam" },
+        { game: "Forza Horizon 5 RESIDENT EVIL 4 RESIDENT EVIL VILLAGE", login: "exqgy03440", password: "2eZ9C3s9", platform: "steam" },
+        { game: "Football Manager 26", login: "jchdt23378", password: "qbmqn13580", platform: "steam" },
+        { game: "Garry's Mod", login: "steven88127", password: "s1999880127", platform: "steam" },
+        { game: "Ghostrunner Bright Memory: Infinite", login: "eyuk93113", password: "ZdmA3uvV74sCA2F0Go", platform: "steam" },
+        { game: "ghost of tsushima", login: "amandagalica9j", password: "twKjZwSYtI1998", platform: "steam" },
+        { game: "Grand Theft Auto: Vice City + Grand Theft Auto V Legacy + Grand Theft Auto III + Grand Theft Auto: San Andreas + Grand Theft Auto: Vice City", login: "archokensortium", password: "rodanedao22", platform: "steam" },
+        { game: "Grand Theft Auto IV", login: "anke84", password: "ST8CZ6G7F37E", platform: "steam" },
+        { game: "ghost of tsushima", login: "sfsefawd", password: "sef435$%#", platform: "steam" },
+        { game: "Goat Simulator", login: "kacperhudyma", password: "marpanov", platform: "steam" },
+        { game: "God of War", login: "seekkeygow2018", password: "XUgStsAmHGUM", platform: "steam" },
+        { game: "God of War Ragnarok", login: "seekkeygow2018", password: "XUgStsAmHGUM", platform: "steam" },
+        { game: "Granny + Buckshot Roulette", login: "domino90904", password: "boduyashops4", platform: "steam" },
+        { game: "GRID 2 Tomb Raider", login: "Trongkhoin315", password: "Khoilatoi123", platform: "steam" },
+        { game: "Half life Alyx", login: "lhcc85161", password: "Half9852", platform: "steam" },
+        { game: "Half-Life: Alyx", login: "realkiwi3484", password: "annenickpai22", platform: "steam" },
+        { game: "Half-Life: Alyx", login: "aymen_kbc", password: "Q5hcxkMtJPeNwJ7aH6", platform: "steam" },
+        { game: "Hardened Steel", login: "sheerheartattack420", password: "70games.net166", platform: "steam" },
+        { game: "Hearts of Iron IV", login: "Gotfaunt", password: "L9TBc10eS1Im7di", platform: "steam" },
+        { game: "Heroes & Generals Raft Uno Circle Empires MachiaVillain Bloons TD5 Infectonator 3", login: "davensen2", password: "3WTHQWEDZQH2", platform: "steam" },
+        { game: "Hitman 2", login: "aboundingdivergentcrocodile", password: "Loudbrick31", platform: "steam" },
+        { game: "HITMAN™", login: "marko5432110", password: "F8k7rLXn30J0twD", platform: "steam" },
+        { game: "Hitman: Absolution™", login: "pbred4", password: "PrezleyB0", platform: "steam" },
+        { game: "Hogwarts Legacy", login: "k2000600", password: "Qa1qaz2wsx", platform: "steam" },
+        { game: "Hollow Knight", login: "jo663316", password: "Sw482970", platform: "steam" },
+        { game: "Hollow Knight", login: "hollowzara25", password: "Hollowzara99", platform: "steam" },
+        { game: "Hollow Knight + Cuphead", login: "hvega65228", password: "cekuk65357", platform: "steam" },
+        { game: "Hollow Knight SilkSong", login: "dna85624", password: "sfb13758", platform: "steam" },
+        { game: "Hollow Knight SilkSong", login: "experiencediguana6948", password: "04c9e2a936ad12a71!aZ", platform: "steam" },
+        { game: "Horizon Forbidden West", login: "forbiiiddenwest", password: "Forbidden2$4567", platform: "steam" },
+        { game: "Horizon Zero Dawn", login: "felecity0101", password: "congacon1997", platform: "steam" },
+        { game: "House Flipper Русы против Ящеров", login: "Alabama756", password: "kilibik777", platform: "steam" },
+        { game: "Internet Cafe Simulator", login: "borankk06", password: "wwe876we432", platform: "steam" },
+        { game: "Injustice: Gods Among Us Ultimate Edition", login: "cheylagiambattista1987", password: "bartut6666t", platform: "steam" },
+        { game: "Injustice 2", login: "yadoung", password: "u-_y10_CRy", platform: "steam" },
+        { game: "Killing Floor", login: "bunnyboy170389", password: "82MBF796BG8Y", platform: "steam" },
+        { game: "Kingdom Come: Deliverance II", login: "Orenda311", password: "VGJ876gjgift4567FDCFggfgytdsR", platform: "steam" },
+        { game: "Kingdom Come: Deliverance II DARK FANTASY COLLECTION", login: "whisperingbarnacle95403", password: "LavCrewMan03!#", platform: "steam" },
+        { game: "LEGO MARVEL Avengers", login: "steamok1089781", password: "steamok234", platform: "steam" },
+        { game: "LEGO MARVEL SUPER HEROES 2 DELUXE EDITION", login: "shumanhero", password: "SPcJf2JtPAIhxbaVuH", platform: "steam" },
+        { game: "Lethal Company", login: "dotori120515", password: "BulbulofficialFP", platform: "steam" },
+        { game: "Left 4 Dead", login: "vovanchitos", password: "Nikula0409!", platform: "steam" },
+        { game: "Left 4 Dead 2", login: "deathl7917", password: "Qoo007917", platform: "steam" },
+        { game: "Left 4 Dead 2", login: "shinsoke", password: "persia001", platform: "steam" },
+        { game: "Lies Of P Overture (DLC)", login: "cedricfernandes5q", password: "THUNDEr+PANDALoP!1", platform: "steam" },
+        { game: "Life is Strange", login: "bkpfo71348", password: "gvrm49479B", platform: "steam" },
+        { game: "Little Nightmares 1", login: "sharkman1168", password: "achatz1168", platform: "steam" },
+        { game: "Little Nightmares III Little Nightmares", login: "anthonyyoung1963", password: "gedygasilag67", platform: "steam" },
+        { game: "Lords of the Fallen", login: "rkwoh77645", password: "uofh08187V", platform: "steam" },
+        { game: "Lumberhill", login: "steamok1090097", password: "steamok99554543", platform: "steam" },
+        { game: "mafia trilogy", login: "mamad956", password: "ubhtqgcdY7090!", platform: "steam" },
+        { game: "Mafia, Project Zomboid", login: "yowidj", password: "Rastica420", platform: "steam" },
+        { game: "Witcher 3", login: "4e281060", password: "Hjy124626", platform: "steam" },
+        { game: "Mafia: The Old Country", login: "zbxro2729", password: "XpMnOlRkVt", platform: "steam" },
+        { game: "Mafia: The Old Country", login: "toto121aktiva", password: "afkaweo9312jfia0", platform: "steam" },
+        { game: "Marvel’s Spider-Man: Miles Morales", login: "bieloskii", password: "retii1337+", platform: "steam" },
+        { game: "max payne 3", login: "getmen15", password: "23536616798", platform: "steam" },
+        { game: "Metro 2033", login: "magepll", password: "marpanov_free16", platform: "steam" },
+        { game: "Metro Exodus Enhanced Edition Metro 2033 Redux", login: "ivdxi02880", password: "deave82157", platform: "steam" },
+        { game: "Metro: Last Light Complete Edition", login: "Mar1us3L", password: "18032004marius", platform: "steam" },
+        { game: "Metro Exodus", login: "ivpopov13", password: "BQDhvkGfAPYh4Voqd8aco", platform: "steam" },
+        { game: "Microsoft Flight Simulator 2020", login: "rh4ks4ph3bu4", password: "dagiirving", platform: "steam" },
+        { game: "Microsoft Flight Simulator 2024", login: "antonioralph1972ff", password: "0Oe!brsaxqsn2206", platform: "steam" },
+        { game: "MiSide", login: "xdrmw05622", password: "cwbme10188", platform: "steam" },
+        { game: "Mortal Kombat 1", login: "Ao5Dw5Pg0Os4", password: "Ea7Iu4Ff4Wf7", platform: "steam" },
+        { game: "Mortal Kombat 10", login: "mahdeeis", password: "mahdi07819966920", platform: "steam" },
+        { game: "Mortal Kombat 11", login: "mysteamstoreirdigikala4", password: "MN!#bdCHX2Xt6", platform: "steam" },
+        { game: "Mortal Kombat 11", login: "Zalyuner", password: "Jhvghdha4", platform: "steam" },
+        { game: "Mortal Kombat 11 The Isle", login: "sus_amongus200", password: "rasulNurzantiYEBAN)broTVOYAmAtbUMRETzavtra", platform: "steam" },
+        { game: "Mudrunner & Euro Truck Simulator 2", login: "dionildo3", password: "Dhodho23", platform: "steam" },
+        { game: "My Summer Car", login: "smooth539", password: "Kocourek123", platform: "steam" },
+        { game: "mx bikes", login: "cnhek40638", password: "Sondre2011", platform: "steam" },
+        { game: "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4", login: "seanyee16", password: "yhw0310291029", platform: "steam" },
+        { game: "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4", login: "jo663316", password: "Sw482970", platform: "steam" },
+        { game: "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4", login: "purplecrane4853", password: "db75f714d4357aaf1!aZ", platform: "steam" },
+        { game: "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4", login: "liufu435", password: "chengyu456t9k", platform: "steam" },
+        { game: "NBA 2K24 Forza Horizon 4 Grand Theft Auto V The Isle", login: "ajmza00483", password: "ZZZZZrr132", platform: "steam" },
+        { game: "Ninja Gaiden 4", login: "ctylq01305", password: "figas20590", platform: "steam" },
+        { game: "No, I'm not a Human", login: "anfgg2475", password: "hmhg436456", platform: "steam" },
+        { game: "No, i'm not a human", login: "cerinosio1", password: "CerinoSio1SI", platform: "steam" },
+        { game: "Only up", login: "gdubz760", password: "F6GB54T4EEF4", platform: "steam" },
+        { game: "Only Up", login: "unvtw43775", password: "e6OsYSU5", platform: "steam" },
+        { game: "Only Up!", login: "unvtw43775", password: "e6OsYSU5", platform: "steam" },
+        { game: "Outer Wilds", login: "xd0kh8nu7sx4", password: "M7E5AXDMEA33", platform: "steam" },
+        { game: "Outlast, Outlast 2", login: "disctrusapear1984", password: "T1Nbhoq|oL", platform: "steam" },
+        { game: "Palworld", login: "tmerc07022", password: "jfige842uv27A", platform: "steam" },
+        { game: "Phasmophobia", login: "aymen_kbc", password: "Q5hcxkMtJPeNwJ7aH6", platform: "steam" },
+        { game: "Phasmophobia", login: "jpavpi7yj", password: "qx32b4253", platform: "steam" },
+        { game: "Portal", login: "scwichbladeto", password: "Westbam2", platform: "steam" },
+        { game: "Portal 2", login: "vovanchitos", password: "Nikula0409!", platform: "steam" },
+        { game: "Portal 1 Portal 2 R.E.P.O", login: "gp_110gtr", password: "9AG3D9XBDC77", platform: "steam" },
+        { game: "POSTAL", login: "gkhndrn3555", password: "1Saddam1.", platform: "steam" },
+        { game: "Project Zomboid", login: "pkpgh00282", password: "gtdge55953", platform: "steam" },
+        { game: "Project Zomboid", login: "qy75e6nf", password: "iNFj3ADoqd", platform: "steam" },
+        { game: "Project Zomboid", login: "lh11cuwo", password: "qi55FEDN", platform: "steam" },
+        { game: "Project Zomboid, Tabletop Simulator, Terraria", login: "04c4ifka", password: "marpanov", platform: "steam" },
+        { game: "Prototype 2", login: "steamok1090013", password: "steamok2645482242", platform: "steam" },
+        { game: "RAFT", login: "qz9dg5394", password: "jowjS6792", platform: "steam" },
+        { game: "Raft+The Forest+Borderlands 3+Risk of Rain 2+Turmoil", login: "cwy199611", password: "Bejdw89611", platform: "steam" },
+        { game: "RAGE 2 Between the Stars", login: "jhf31431", password: "RBq541++", platform: "steam" },
+        { game: "Ready Or Not", login: "rrcut40477", password: "ISseaUnY5wzi8j", platform: "steam" },
+        { game: "Red Dead Redemption 2", login: "dv6fr6st9mq0", password: "Sn4Ff5Wt6Fc1", platform: "steam" },
+        { game: "Red Dead Redemption 2", login: "lwbh89436", password: "Steam-steam-Mluiggi1234Azer!", platform: "steam" },
+        { game: "Remnant 2", login: "risefinbe1981", password: "pP7qrnqKdi1e", platform: "steam" },
+        { game: "Resident Evil 2", login: "zhangchao_1818", password: "xupangzi1", platform: "steam" },
+        { game: "Resident Evil 4 Mortal Kombat 1", login: "vcemn501", password: "wocck936", platform: "steam" },
+        { game: "Resident Evil 4 (2005) Metro: Last Light Complete Edition INSIDE LIMBO", login: "eldennithzara", password: "Eldennithzara91", platform: "steam" },
+        { game: "Resident Evil 5", login: "steamok1090011", password: "steamok264592240", platform: "steam" },
+        { game: "resident evil 6 + tomb raider", login: "stevie_2705", password: "PANDA&THUNDErRE6!", platform: "steam" },
+        { game: "Resident Evil Village", login: "Sgamin771", password: "Gaming888", platform: "steam" },
+        { game: "Resident Evil Requiem", login: "requiemchina52", password: "wO7^srJ2#gnE", platform: "steam" },
+        { game: "R.E.P.O.", login: "rafrd82702", password: "Zethyke123", platform: "steam" },
+        { game: "Rimworld", login: "wbtq1084078", password: "steamok321321", platform: "steam" },
+        { game: "Schedule I", login: "gxcn28670", password: "Fi8Xr3Cp5Xi8", platform: "steam" },
+        { game: "Schedule I", login: "dudem64034", password: "5NMvsm6LR6O8", platform: "steam" },
+        { game: "Scorn", login: "teq8181", password: "Dbk567645", platform: "steam" },
+        { game: "Scum All Dlc`s", login: "rqvu962450", password: "chengyu259", platform: "steam" },
+        { game: "SCUM, PayDay 2", login: "meliodass544", password: "Ka112233", platform: "steam" },
+        { game: "Sea of Thieves, PAYDAY 2", login: "thb111775", password: "steamok123456", platform: "steam" },
+        { game: "Sekiro™: Shadows Die Twice", login: "adke06rvc", password: "5y8d6neac", platform: "steam" },
+        { game: "Sid Meier's Civilization V", login: "arzillo723", password: "marpanov_free14", platform: "steam" },
+        { game: "Sid Meier's Civilization V", login: "gutichelenar", password: "TMQO5QAyQm1!Aa", platform: "steam" },
+        { game: "Sid Meier's Civilization V, eFootball™ 2024, eFootball PES 2021 SEASON UPDATE, Contraband Police: Prologue", login: "thb111710", password: "steamok987789", platform: "steam" },
+        { game: "Sid Meier’s Civilization® VI", login: "aqualistljh", password: "Bejdw08585", platform: "steam" },
+        { game: "Sid Meier’s Civilization® VI", login: "bozo9993", password: "8F89ZSZ83289", platform: "steam" },
+        { game: "Silent Hill F Digital Deluxe", login: "ngwlf77048", password: "qodf08169Vggas", platform: "steam" },
+        { game: "silent hill 2", login: "crustycrab777", password: "R_8Gh$Ty&88m_Rc(x", platform: "steam" },
+        { game: "Slime Rancher 2", login: "teq8170", password: "Bcp089344", platform: "steam" },
+        { game: "Sniper Elite 5", login: "zanderandreas", password: "YAMK3A8GFM73", platform: "steam" },
+        { game: "Sons Of The Forest", login: "eg9lh7ro1mc0", password: "Rc6Zo1Es9Pt8", platform: "steam" },
+        { game: "South Park™: The Stick of Truth™", login: "lore33333", password: "p5I27gEfChvpw3w3Z", platform: "steam" },
+        { game: "South Park™: The Stick of Truth™", login: "neylavewe1985", password: "nLY4W9Zi", platform: "steam" },
+        { game: "Split Fiction", login: "peffu72475", password: "sxiu17426Q", platform: "steam" },
+        { game: "Stardew Valley", login: "thb111710", password: "steamok987789", platform: "steam" },
+        { game: "Starfield", login: "thb111710", password: "steamok987789", platform: "steam" },
+        { game: "Stellar Blade", login: "test539682", password: "kCNQTA642", platform: "steam" },
+        { game: "Stellaris", login: "steamok1090084", password: "steamok600", platform: "steam" },
+        { game: "Stray", login: "pmrh73716", password: "chengyu2444477", platform: "steam" },
+        { game: "Stray", login: "fantasticowl5170", password: "5d3d9ea25f6a0d271!aZ", platform: "steam" },
+        { game: "Surgeon Simulator 2 Surgeon Simulator", login: "onsrk052", password: "chengyu456565", platform: "steam" },
+        { game: "Subnautica", login: "pbred4", password: "PrezleyB0", platform: "steam" },
+        { game: "Terraria", login: "pickf33574", password: "tszd37729I", platform: "steam" },
+        { game: "Terraria Half-Life Metro: Last Light Complete Edition POSTAL The Archotek Project", login: "cxT0uZEMHDo3", password: "56Mkvx7eQfKG", platform: "steam" },
+        { game: "Terraria Half-Life Metro: Last Light Complete Edition POSTAL The Archotek Project", login: "su0wn1hf", password: "UOipTT58vG5XZ1", platform: "steam" },
+        { game: "The Elder Scrolls V: Skyrim", login: "jadalilgarcia", password: "sk8erboi8", platform: "steam" },
+        { game: "The Escapists 2 VLADiK BRUTAL The Escapists", login: "vovan159rus", password: "94529452", platform: "steam" },
+        { game: "The Forest", login: "avawb82112", password: "nolose12", platform: "steam" },
+        { game: "The Forest Raft", login: "huangbaba13141", password: "mWKPVWkXDy", platform: "steam" },
+        { game: "The Last of Us™ Part I", login: "73NFPM37", password: "eYRvY1_s7y", platform: "steam" },
+        { game: "The Last of Us II, Forza Horizon 4, Cuphead, Cybeppunk 2077, HOI IV, Days Gone, Mafia все части, Ведьмак все части", login: "toto121aktiva", password: "afkaweo9312jfia0", platform: "steam" },
+        { game: "The Long Drive", login: "juqwl14908", password: "L3XedLsDbw", platform: "steam" },
+        { game: "The long drive", login: "ch4id6sh8mj1", password: "Rkt5bDl!guZ!Ost", platform: "steam" },
+        { game: "The long drive", login: "wbtq1088781", password: "steamok333", platform: "steam" },
+        { game: "The Outlast Trials", login: "erneysecavitynan", password: "BetaGamesOutlastTrials8901821/", platform: "steam" },
+        { game: "The Outlast Trials Arma 3 Horizon Zero Dawn™ Complete Edition Train Sim World® 2020 Outlast 2 Sonic Mania", login: "microidsgames", password: "Elisa155", platform: "steam" },
+        { game: "The Sims 4 GTA 5 Assetto Corsa", login: "tomatpower_", password: "elginthepro", platform: "steam" },
+        { game: "The Witcher 3: Wild Hunt", login: "l0sts0ulz99", password: "L0uisr0x", platform: "steam" },
+        { game: "The Witcher 3: Wild Hunt", login: "liaohow0814", password: "how19931005", platform: "steam" },
+        { game: "The Last of Us Part I", login: "73NFPM3", password: "eYRvY1_s7y", platform: "steam" },
+        { game: "The Witcher : Enhanced Edition", login: "agt8999a", password: "Qm078534", platform: "steam" },
+        { game: "The Witcher : Enhanced Edition", login: "dorstroi", password: "Ena0930ad", platform: "steam" },
+        { game: "Tiny Bunny", login: "jeflUeoo", password: "0EsCwxIrmU", platform: "steam" },
+        { game: "Call of Duty: Modern Warfare 2 (2009) Mortal Kombat X Resident Evil 6 Tomb Raider Injustice: Gods Among Us Ultimate Edition", login: "mahdeeis", password: "mahdi07819966920", platform: "steam" },
+        { game: "Tomb Raider Call of Duty: Modern Warfare 2 (2009) DiRT Rally", login: "Dovyrth", password: "Nzkahdn97", platform: "steam" },
+        { game: "Total War Empire Definitive Edition Hitman 2 + DLC Horilla Tag PES 2021", login: "kwstaslemon6", password: "gelakos2712", platform: "steam" },
+        { game: "Total War: ROME II - Emperor Edition + Total War: SHOGUN 2 + Outlast + The long dark + Total War: NAPOLEON - Definitive Edition", login: "zakirvla", password: "marpanov_steam", platform: "steam" },
+        { game: "Towerscaper", login: "steamok1089793", password: "steamok432234", platform: "steam" },
+        { game: "TrackDayR", login: "tra12121", password: "13044464aaas", platform: "steam" },
+        { game: "UNCHARTED™: Legacy of Thieves Collection", login: "amandagalica9j", password: "twKjZwSYtI1998", platform: "steam" },
+        { game: "WWE 2K24", login: "ntstore_wwe24", password: "!CVVTLJJJ3PJ", platform: "steam" },
+        { game: "Valheim", login: "wlsgurdl7", password: "!h77wlsgur", platform: "steam" },
+        { game: "valheim + stronghold crusader 2 + stronghold crusader hd", login: "sajjadsavio1", password: "PANDARENOK&THUNDARENOK123", platform: "steam" },
+        { game: "It Takes Two", login: "vovan159rus", password: "94529452", platform: "steam" },
+        { game: "Warno", login: "tomadams1a", password: "cld5zkl9c", platform: "steam" },
+        { game: "World War 3", login: "liufu435", password: "chengyu456t9k", platform: "steam" },
+        { game: "Wolfenstein: The New Order", login: "wendellmwade", password: "Skate003", platform: "steam" },
+        { game: "WWE 2K20", login: "xrikm135", password: "steamok003004", platform: "steam" },
+        { game: "WWE 2K23", login: "Elzkho1", password: "sumalinog1234Kho", platform: "steam" }
+      ];
+
+      const gamesGrid = document.getElementById('gamesGrid');
+      const searchInput = document.getElementById('searchInput');
+      const counter = document.getElementById('counter');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const loadingGameName = document.getElementById('loadingGameName');
+      const progressFill = document.getElementById('progressFill');
+      const steamModal = document.getElementById('steamModal');
+      const steamLogo = document.getElementById('steamLogo');
+      const steamTitle = document.getElementById('steamTitle');
+      const steamGameName = document.getElementById('steamGameName');
+      const accountLogin = document.getElementById('accountLogin');
+      const accountPassword = document.getElementById('accountPassword');
+      const accountPlatform = document.getElementById('accountPlatform');
+      const closeSteamBtn = document.getElementById('closeSteamBtn');
+
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let loadingInterval = null;
+      let currentProgress = 0;
+      let loadingTimeout = null;
+
+      function getIcon(game) {
+        const g = game.toLowerCase();
+        if (g.includes('flight') || g.includes('x-plane')) return '✈️';
+        if (g.includes('spider')) return '🕷️';
+        if (g.includes('sword')) return '⚔️';
+        if (g.includes('red dead') || g.includes('rdr2')) return '🤠';
+        if (g.includes('gta') || g.includes('grand theft')) return '🚗';
+        if (g.includes('call of duty') || g.includes('cod')) return '🔫';
+        if (g.includes('walking dead')) return '🧟';
+        if (g.includes('wallpaper')) return '🖼️';
+        if (g.includes('among us')) return '👽';
+        if (g.includes('assetto') || g.includes('forza') || g.includes('beamng')) return '🏎️';
+        if (g.includes('geometry')) return '🔷';
+        if (g.includes('doom')) return '💀';
+        if (g.includes('ready or not')) return '🚔';
+        if (g.includes('atomic')) return '🤖';
+        if (g.includes('miside')) return '🌸';
+        if (g.includes('hogwarts')) return '🧙';
+        if (g.includes('metro')) return '🚇';
+        if (g.includes('dreadmoor')) return '👻';
+        if (g.includes('clair obscur')) return '🗡️';
+        if (g.includes('human')) return '🧟';
+        if (g.includes('raft')) return '🛶';
+        if (g.includes('dying light')) return '🧟';
+        if (g.includes('teardown')) return '💥';
+        if (g.includes('mortal kombat')) return '🥊';
+        if (g.includes('witcher')) return '🐺';
+        if (g.includes('wukong')) return '🐒';
+        if (g.includes('forest')) return '🌲';
+        if (g.includes('days gone')) return '🏍️';
+        if (g.includes('subnautica')) return '🐠';
+        if (g.includes('ghost of tsushima')) return '🗾';
+        if (g.includes('fnaf')) return '🐻';
+        if (g.includes('god of war')) return '🪓';
+        if (g.includes('detroit')) return '🤖';
+        if (g.includes('phasmophobia')) return '👻';
+        if (g.includes('killing floor')) return '🔪';
+        if (g.includes('wolfenstein')) return '🐺';
+        if (g.includes('elder scrolls') || g.includes('skyrim') || g.includes('oblivion') || g.includes('morrowind')) return '🐉';
+        if (g.includes('repo')) return '📦';
+        if (g.includes('zomboid')) return '🧟';
+        if (g.includes('resident evil')) return '🧟';
+        if (g.includes('starve')) return '🍲';
+        if (g.includes('dead rising')) return '🧟';
+        if (g.includes('final fantasy')) return '⚔️';
+        if (g.includes('split fiction')) return '🎭';
+        if (g.includes('arma')) return '🎖️';
+        if (g.includes('batman') || g.includes('arkham')) return '🦇';
+        if (g.includes('horizon')) return '🏹';
+        if (g.includes('dark souls')) return '💀';
+        if (g.includes('sekiro')) return '🗡️';
+        if (g.includes('elden ring')) return '💍';
+        if (g.includes('lies of p')) return '🤥';
+        if (g.includes('hollow knight')) return '🐝';
+        if (g.includes('monster hunter')) return '🐉';
+        if (g.includes('only up')) return '⬆️';
+        if (g.includes('nioh')) return '⚔️';
+        if (g.includes('sackboy')) return '🧸';
+        if (g.includes('ratchet')) return '🔧';
+        if (g.includes('ghost recon')) return '🎯';
+        if (g.includes('fallout')) return '☢️';
+        if (g.includes('age of mythology')) return '🏛️';
+        if (g.includes('yakuza') || g.includes('like a dragon')) return '🐉';
+        if (g.includes('civilization')) return '🏛️';
+        if (g.includes('avowed')) return '✨';
+        if (g.includes('ark:')) return '🦖';
+        if (g.includes('farming')) return '🚜';
+        if (g.includes('undertale')) return '❤️';
+        return '🎮';
+      }
+
+      function platformLabel(p) {
+        if (p === 'microsoft') return 'MICROSOFT';
+        if (p === 'ubisoft') return 'UBISOFT';
+        return 'STEAM';
+      }
+
+      function platformBadgeClass(p) {
+        if (p === 'microsoft') return 'platform-ms';
+        if (p === 'ubisoft') return 'platform-ms';
+        return 'platform-steam';
+      }
+
+      function renderGames() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = ACCOUNTS.filter(item => {
+          let matchFilter = true;
+          if (currentFilter === 'steam') matchFilter = item.platform === 'steam';
+          else if (currentFilter === 'microsoft') matchFilter = item.platform === 'microsoft';
+          const matchSearch = !q || item.game.toLowerCase().includes(q);
+          return matchFilter && matchSearch;
+        });
+
+        gamesGrid.innerHTML = '';
+        counter.textContent = `${filtered.length} ${plural(filtered.length)}`;
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'no-results';
+          empty.textContent = '😕 Ничего не найдено';
+          gamesGrid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'game-card';
+          card.style.animationDelay = (idx * 0.02) + 's';
+
+          const icon = document.createElement('div');
+          icon.className = 'game-icon';
+          icon.textContent = getIcon(item.game);
+
+          const title = document.createElement('div');
+          title.className = 'game-title';
+          title.textContent = item.game;
+
+          const badge = document.createElement('div');
+          badge.className = 'platform-badge ' + platformBadgeClass(item.platform);
+          badge.textContent = platformLabel(item.platform);
+
+          const btn = document.createElement('div');
+          btn.className = 'game-btn';
+          btn.textContent = 'Загрузить';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            startLoading(item);
+          });
+
+          card.appendChild(icon);
+          card.appendChild(title);
+          card.appendChild(badge);
+          card.appendChild(btn);
+
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.game-btn')) return;
+            startLoading(item);
+          });
+
+          gamesGrid.appendChild(card);
+        });
+      }
+
+      function plural(n) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return 'игра';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'игры';
+        return 'игр';
+      }
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        renderGames();
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          renderGames();
+        });
+      });
+
+      function resetProgress() {
+        currentProgress = 0;
+        progressFill.style.width = '0%';
+        if (loadingInterval) { clearInterval(loadingInterval); loadingInterval = null; }
+        if (loadingTimeout) { clearTimeout(loadingTimeout); loadingTimeout = null; }
+      }
+
+      function startLoading(item) {
+        resetProgress();
+        loadingGameName.textContent = `Загрузка ${item.game}`;
+        loadingOverlay.classList.add('active');
+        document.body.classList.add('modal-open');
+
+        const stepTime = 100;
+        const totalTime = 5000;
+        const steps = totalTime / stepTime;
+        const increment = 100 / steps;
+
+        loadingInterval = setInterval(() => {
+          currentProgress += increment;
+          if (currentProgress >= 100) {
+            currentProgress = 100;
+            progressFill.style.width = '100%';
+            clearInterval(loadingInterval);
+            loadingInterval = null;
+          } else {
+            progressFill.style.width = currentProgress + '%';
+          }
+        }, stepTime);
+
+        loadingTimeout = setTimeout(() => {
+          if (loadingInterval) { clearInterval(loadingInterval); loadingInterval = null; }
+          progressFill.style.width = '100%';
+          loadingOverlay.classList.remove('active');
+
+          steamGameName.textContent = `«${item.game}»`;
+          accountLogin.textContent = item.login;
+          accountPassword.textContent = item.password;
+
+          if (item.platform === 'microsoft') {
+            steamLogo.textContent = '🪟';
+            steamTitle.textContent = 'MICROSOFT';
+            accountPlatform.textContent = 'MICROSOFT АККАУНТ';
+            accountPlatform.className = 'account-platform platform-ms-badge';
+          } else if (item.platform === 'ubisoft') {
+            steamLogo.textContent = '🎯';
+            steamTitle.textContent = 'UBISOFT';
+            accountPlatform.textContent = 'UBISOFT АККАУНТ';
+            accountPlatform.className = 'account-platform platform-ms-badge';
+          } else {
+            steamLogo.textContent = '🎮';
+            steamTitle.textContent = 'STEAM';
+            accountPlatform.textContent = 'STEAM АККАУНТ';
+            accountPlatform.className = 'account-platform platform-steam-badge';
+          }
+
+          steamModal.classList.add('active');
+        }, 5000);
+      }
+
+      function closeSteam() {
+        steamModal.classList.remove('active');
+        document.body.classList.remove('modal-open');
+        resetProgress();
+        loadingGameName.textContent = 'Загрузка...';
+      }
+
+      closeSteamBtn.addEventListener('click', closeSteam);
+      steamModal.addEventListener('click', (e) => {
+        if (e.target === steamModal) closeSteam();
+      });
+      loadingOverlay.addEventListener('click', (e) => e.stopPropagation());
+
+      window.addEventListener('beforeunload', () => {
+        if (loadingInterval) clearInterval(loadingInterval);
+        if (loadingTimeout) clearTimeout(loadingTimeout);
+      });
+
+      renderGames();
+    })();
+  </script>
+</body>
+</html>
